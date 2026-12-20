@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111210">
+  <title>Ferro & Navalha | Barbearia</title>
+  <meta name="description" content="Ferro & Navalha — cortes precisos, barba bem-feita e uma experiência clássica. Agende seu horário.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#111210;--ink-soft:#1b1c19;--panel:#22231f;--gold:#c6a36a;
+      --gold-light:#e2c99b;--cream:#f3efe7;--muted:#aaa69d;--line:rgba(226,201,155,.2);
+      --serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;
+      --max:1160px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--sans);line-height:1.65}
+    a{color:inherit}
+    img{display:block;max-width:100%}
+    button,a{-webkit-tap-highlight-color:transparent}
+    :focus-visible{outline:3px solid var(--gold-light);outline-offset:4px}
+    .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold-light);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+    .section{padding:108px 0}
+    .section-heading{max-width:650px;margin-bottom:46px}
+    .section-heading h2{font:700 clamp(2.2rem,4vw,3.5rem)/1.08 var(--serif);letter-spacing:-.035em;margin:17px 0}
+    .section-heading p{color:var(--muted);max-width:520px;margin:0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 25px;background:var(--gold);color:#171713;text-decoration:none;font-weight:700;font-size:.88rem;letter-spacing:.02em;border:1px solid var(--gold);transition:transform .2s,background .2s,border-color .2s}
+    .btn:hover{transform:translateY(-3px);background:var(--gold-light);border-color:var(--gold-light)}
+    .btn-outline{background:transparent;color:var(--cream);border-color:rgba(243,239,231,.35)}
+    .btn-outline:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+    .arrow{font-size:1.15rem;line-height:1}
+    /* Navegação */
+    .header{position:absolute;z-index:10;top:0;left:0;width:100%;border-bottom:1px solid rgba(255,255,255,.12)}
+    .nav{height:88px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+    .brand-mark{width:42px;height:42px;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);font:700 1.15rem var(--serif);transform:rotate(45deg)}
+    .brand-mark span{transform:rotate(-45deg)}
+    .brand-logo{height:46px;width:auto;display:block}
+    .brand-name{display:block;font:700 1.12rem var(--serif);letter-spacing:.035em}
+    .brand-sub{display:block;color:var(--gold);font-size:.58rem;letter-spacing:.25em;text-transform:uppercase;margin-top:1px}
+    .nav-links{display:flex;align-items:center;gap:32px}
+    .nav-links a{font-size:.82rem;color:#e1ded7;text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--gold-light)}
+    .nav-links .nav-cta{border:1px solid var(--gold);color:var(--gold-light);padding:11px 17px}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--cream);width:44px;height:44px;font-size:1.35rem}
+    /* Hero */
+    .hero{min-height:760px;display:flex;align-items:center;position:relative;overflow:hidden;background:
+      linear-gradient(90deg,rgba(12,13,11,.97) 0%,rgba(12,13,11,.88) 42%,rgba(12,13,11,.25) 100%),
+      linear-gradient(0deg,rgba(12,13,11,.62),transparent 45%),
+      url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=2000&q=88") center 42%/cover no-repeat;
+    }
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 65%,rgba(198,163,106,.08));}
+    .hero-content{position:relative;z-index:1;padding-top:100px;max-width:690px}
+    .hero h1{font:800 clamp(3.3rem,7.5vw,6.3rem)/.99 var(--serif);letter-spacing:-.055em;margin:24px 0}
+    .hero h1 em{font-style:normal;color:var(--gold-light)}
+    .hero-copy{max-width:510px;color:#d0ccc3;font-size:1.05rem;margin:0 0 32px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px}
+    .hero-note{display:flex;align-items:center;gap:13px;margin-top:52px;color:#c5c0b6;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
+    .hero-note:before{content:"";width:42px;height:1px;background:var(--gold)}
+    .hero-index{position:absolute;z-index:1;right:max(24px,calc((100vw - var(--max))/2));bottom:58px;color:rgba(243,239,231,.65);font:italic 1rem var(--serif);writing-mode:vertical-rl;letter-spacing:.2em}
+    /* Faixa de atributos */
+    .qualities{background:#1a1b18;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .quality-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+    .quality{padding:27px 28px;display:flex;align-items:center;gap:17px;border-right:1px solid var(--line)}
+    .quality:first-child{padding-left:0}.quality:last-child{border:0}
+    .quality-icon{color:var(--gold);font:1.5rem var(--serif)}
+    .quality strong{display:block;font-size:.85rem;letter-spacing:.03em}
+    .quality small{display:block;color:var(--muted);font-size:.74rem;margin-top:2px}
+    /* Serviços */
+    .services-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:start}
+    .services-intro{position:sticky;top:35px}
+    .services-intro h2{font:700 clamp(2.4rem,4.4vw,4rem)/1.05 var(--serif);letter-spacing:-.04em;margin:18px 0}
+    .services-intro p{color:var(--muted);max-width:340px;margin-bottom:27px}
+    .service-list{border-top:1px solid var(--line)}
+    .service{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:23px 0;border-bottom:1px solid var(--line)}
+    .service h3{font:600 1.18rem var(--serif);margin:0 0 4px}
+    .service p{font-size:.78rem;color:var(--muted);margin:0}
+    .price{font:700 1.25rem var(--serif);color:var(--gold-light);white-space:nowrap}
+    .service-foot{color:var(--muted);font-size:.72rem;margin-top:17px}
+    /* Manifesto */
+    .manifesto{background:var(--cream);color:var(--ink);padding:0}
+    .manifesto-grid{display:grid;grid-template-columns:1fr 1fr;min-height:500px}
+    .manifesto-image{min-height:500px;background:
+      linear-gradient(0deg,rgba(12,13,11,.2),rgba(12,13,11,.05)),
+      url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=88") center/cover no-repeat;
+    }
+    .manifesto-copy{padding:75px clamp(30px,7vw,100px);display:flex;flex-direction:column;justify-content:center}
+    .manifesto-copy .eyebrow{color:#8d6c39}
+    .manifesto-copy h2{font:700 clamp(2.3rem,4vw,3.6rem)/1.08 var(--serif);letter-spacing:-.04em;margin:18px 0}
+    .manifesto-copy p{color:#5e5a52;max-width:460px;margin:0 0 28px}
+    .manifesto-copy .btn{align-self:flex-start}
+    /* Galeria */
+    .gallery-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery-card{position:relative;overflow:hidden;background:#292a25}
+    .gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+    .gallery-card:hover img{transform:scale(1.06)}
+    .gallery-card:first-child{grid-row:span 2}
+    .gallery-card:after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+    .gallery-label{position:absolute;z-index:1;left:22px;bottom:18px;font:600 1.05rem var(--serif);color:white}
+    /* Experiência */
+    .experience{background:#1a1b18}
+    .experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .experience-card{border:1px solid var(--line);padding:30px 27px;min-height:210px}
+    .experience-number{font:italic 1.6rem var(--serif);color:var(--gold)}
+    .experience-card h3{font:600 1.25rem var(--serif);margin:18px 0 8px}
+    .experience-card p{color:var(--muted);font-size:.84rem;margin:0}
+    /* Localização */
+    .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+    .location-grid h2{font:700 clamp(2.2rem,4vw,3.4rem)/1.08 var(--serif);margin:17px 0}
+    .location-grid p{color:var(--muted);max-width:430px}
+    .hours{margin-top:28px;border-top:1px solid var(--line);max-width:440px}
+    .hours-row{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+    .hours-row span:last-child{color:var(--gold-light)}
+    .map-placeholder{min-height:330px;border:1px solid var(--line);background:radial-gradient(circle at 50% 45%,rgba(198,163,106,.14),transparent 50%),#1b1c19;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+    .map-pin{font-size:2rem;color:var(--gold)}
+    .map-placeholder strong{font:600 1.35rem var(--serif);margin:13px 0 5px}
+    .map-placeholder p{font-size:.8rem;margin:0 0 18px}
+    .map-placeholder a{color:var(--gold-light);font-size:.8rem}
+    /* CTA + rodapé */
+    .final-cta{position:relative;text-align:center;padding:94px 24px;background:
+      linear-gradient(rgba(14,15,13,.88),rgba(14,15,13,.92)),
+      url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1800&q=80") center/cover}
+    .final-cta .eyebrow{justify-content:center}
+    .final-cta h2{font:700 clamp(2.5rem,5vw,4.3rem)/1.08 var(--serif);max-width:760px;margin:20px auto 14px}
+    .final-cta p{color:var(--muted);margin:0 auto 28px}
+    footer{background:#0c0d0b;padding:27px 0;border-top:1px solid var(--line)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .footer-inner p{margin:0;color:#858178;font-size:.72rem}
+    .footer-brand{font:600 1rem var(--serif);color:var(--cream)}
+    .footer-brand span{color:var(--gold)}
+    .whatsapp-float{position:fixed;z-index:20;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#c6a36a;color:#111210;text-decoration:none;box-shadow:0 8px 28px #0008;font-size:1.35rem;font-weight:700;transition:transform .2s}
+    .whatsapp-float:hover{transform:translateY(-4px) scale(1.04)}
+    @media(max-width:850px){
+      .nav-links{gap:18px}.nav-links a{font-size:.76rem}
+      .services-layout{gap:45px}
+      .manifesto-copy{padding:55px 38px}
+      .location-grid{gap:35px}
+    }
+    @media(max-width:680px){
+      .container{width:min(100% - 36px,var(--max))}
+      .section{padding:76px 0}
+      .header{position:absolute}
+      .nav{height:76px}
+      .menu-toggle{display:block}
+      .nav-links{display:none;position:absolute;top:75px;left:0;right:0;padding:20px 24px 25px;background:#151612;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}
+      .nav-links.open{display:flex}
+      .nav-links a{padding:13px 0;font-size:.9rem;border-bottom:1px solid rgba(255,255,255,.08)}
+      .nav-links .nav-cta{text-align:center;margin-top:14px;border:1px solid var(--gold);padding:13px}
+      .hero{min-height:720px;background-position:58% center}
+      .hero-content{padding-top:95px}
+      .hero h1{font-size:clamp(3rem,14vw,4.6rem)}
+      .hero-copy{font-size:.95rem}
+      .hero-index{display:none}
+      .quality-grid{grid-template-columns:1fr}
+      .quality{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}
+      .quality:last-child{border-bottom:0}
+      .services-layout{grid-template-columns:1fr;gap:35px}
+      .services-intro{position:static}
+      .manifesto-grid{grid-template-columns:1fr}
+      .manifesto-image{min-height:300px}
+      .manifesto-copy{padding:55px 24px}
+      .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 160px 160px}
+      .gallery-card:first-child{grid-row:span 2}
+      .experience-grid{grid-template-columns:1fr}
+      .experience-card{min-height:0}
+      .location-grid{grid-template-columns:1fr;gap:35px}
+      .map-placeholder{min-height:270px}
+      .footer-inner{flex-direction:column;text-align:center}
+      .hero-actions .btn{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+    /* Fotos de cortes — substitua os arquivos corte1.jpg, corte2.jpg e corte3.jpg */
+    .cut-gallery{margin-top:38px}
+    .cut-gallery h3{font:600 1.5rem var(--serif);margin:0 0 16px}
+    .cut-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .cut-photo{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;margin:0}
+    .cut-photo span{color:var(--gold-light);font-size:.75rem;text-align:center;padding:8px}
+    .cut-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+    .cut-photo:hover img{transform:scale(1.04)}
+
+    /* Logo na seção Quem nós somos */
+    .about-grid{display:grid;grid-template-columns:1fr 380px;gap:60px;align-items:center}
+    .about-logo{width:100%;max-width:380px;height:auto;justify-self:center}
+
+    @media (max-width:800px){
+      .about-grid{grid-template-columns:1fr}
+      .about-logo{max-width:220px;justify-self:start}
+    }
+
+    iframe{
+      height:500px;
+      width: 450px;
+    }
+
+    /* Celulares */
+    @media (max-width: 768px){
+      iframe{
+        height:250px;
+        margin:15px auto;
+      }
+    }
+
+    /* Celulares Menores */
+    @media (max-width: 480px){
+      iframe{
+        height:220px;
+        border-radius:8px;
+      }
+    }
+
+
+  </style>
+</head>
+<body>
+  <!-- DEMONSTRAÇÃO: substitua WhatsApp, endereço, horários, preços e imagens pelos dados reais do cliente antes de publicar. -->
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Ferro e Navalha - início">
+        <img class="brand-logo" src="assets/images/barbearia/logo-inicio.png" alt="Logo Ferro & Navalha">
+        <span><span class="brand-name">FERRO & NAVALHA</span><span class="brand-sub">Barbearia • Desde sempre</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a><a href="#essencia">Nossa essência</a><a href="#ambiente">Galeria</a><a href="#localizacao">Localização</a>
+        <a class="nav-cta" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar horário ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Tradição no detalhe. Estilo na atitude.</span>
+          <h1>Mais que um corte.<br><em>Uma assinatura.</em></h1>
+          <p class="hero-copy">Precisão, personalidade e cuidado em cada detalhe. Um espaço feito para quem valoriza o próprio estilo e sabe que presença começa nos detalhes.</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agende seu horário <span class="arrow">↗</span></a>
+            <a class="btn btn-outline" href="#servicos">Conheça os serviços</a>
+          </div>
+          <div class="hero-note">Corte preciso · Atendimento com hora marcada</div>
+        </div>
+      </div>
+      <span class="hero-index">FERRO & NAVALHA — EST. 2024</span>
+    </section>
+
+    <div class="qualities">
+      <div class="container quality-grid">
+        <div class="quality"><span class="quality-icon">✦</span><div><strong>Precisão em cada detalhe</strong><small>Acabamento feito com cuidado</small></div></div>
+        <div class="quality"><span class="quality-icon">◈</span><div><strong>Estilo com personalidade</strong><small>O corte certo para você</small></div></div>
+        <div class="quality"><span class="quality-icon">⌁</span><div><strong>Experiência de verdade</strong><small>Seu tempo merece respeito</small></div></div>
+      </div>
+    </div>
+
+    <section class="section" id="servicos">
+      <div class="container services-layout">
+        <div class="services-intro">
+          <span class="eyebrow">O cuidado começa aqui</span>
+          <h2>Seu estilo.<br>Nosso trabalho.</h2>
+          <p>Do clássico ao contemporâneo, cada serviço é pensado para valorizar sua identidade. Escolha o seu e reserve seu horário.</p>
+          <a class="btn btn-outline" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Gostaria%20de%20consultar%20os%20hor%C3%A1rios.">Fale com o barbeiro ↗</a>
+        </div>
+        <div>
+          <div class="service-list">
+            <article class="service"><div><h3>Corte masculino</h3><p>Máquina ou tesoura, com acabamento detalhado.</p></div><span class="price">R$ 45</span></article>
+            <article class="service"><div><h3>Barba</h3><p>Toalha quente, desenho e finalização com navalha.</p></div><span class="price">R$ 35</span></article>
+            <article class="service"><div><h3>Corte + barba</h3><p>O combo completo para renovar o visual.</p></div><span class="price">R$ 70</span></article>
+            <article class="service"><div><h3>Sobrancelha</h3><p>Limpeza e alinhamento natural.</p></div><span class="price">R$ 15</span></article>
+            <article class="service"><div><h3>Pigmentação</h3><p>Realce e definição para cabelo ou barba.</p></div><span class="price">R$ 40</span></article>
+          </div>
+          <p class="service-foot">*Valores ilustrativos para demonstração. Confirme a tabela real com a barbearia.</p>
+          <div class="cut-gallery">
+            <h3>Conheça nossos cortes</h3>
+            <div class="cut-gallery-grid">
+              <!-- Coloque as três fotos na mesma pasta deste HTML. -->
+              <figure class="cut-photo"><span>Corte Degrade</span><img src="assets/images/barbearia/corte1.jpg" alt="Exemplo de corte masculino 1" loading="lazy" onerror="this.style.display='none'"></figure>
+              <figure class="cut-photo"><span>Corte + Barba Feita</span><img src="assets/images/barbearia/corte2.jpg" alt="Exemplo de corte masculino 2" loading="lazy" onerror="this.style.display='none'"></figure>
+              <figure class="cut-photo"><span>Corte social</span><img src="assets/images/barbearia/corte3.jpg" alt="Exemplo de corte masculino 3" loading="lazy" onerror="this.style.display='none'"></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quem-somos" aria-labelledby="quem-somos-titulo">
+      <div class="container about-grid">
+        <div class="section-heading" style="margin-bottom:0;max-width:760px">
+          <span class="eyebrow">Tradição e personalidade</span>
+          <h2 id="quem-somos-titulo">Quem nós somos</h2>
+          <p style="max-width:720px">A Ferro &amp; Navalha é uma barbearia que valoriza a tradição, a precisão e a identidade de cada cliente. Acreditamos que cuidar do visual vai além de um bom corte: é uma forma de expressar personalidade e confiança.</p>
+          <p style="max-width:720px;margin-top:18px">Unimos técnicas clássicas e contemporâneas em um ambiente acolhedor e sofisticado. Nosso propósito é oferecer um atendimento próximo, respeitar seu estilo e transformar cada visita em uma experiência de cuidado, conforto e qualidade.</p>
+        </div>
+        <img class="about-logo" src="assets/images/barbearia/emblema.png" alt="Logo Ferro & Navalha">
+      </div>
+    </section>
+
+    <section class="manifesto" id="essencia">
+      <div class="manifesto-grid">
+        <div class="manifesto-image" role="img" aria-label="Barbeiro realizando um corte em ambiente profissional"></div>
+        <div class="manifesto-copy">
+          <span class="eyebrow">Nossa essência</span>
+          <h2>O clássico nunca sai de estilo.</h2>
+          <p>A Ferro & Navalha une o respeito à tradição da barbearia com um olhar atual sobre estilo masculino. Aqui, o atendimento é próximo, o ambiente tem personalidade e cada detalhe importa.</p>
+          <a class="btn" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20conhecer%20a%20Ferro%20%26%20Navalha.">Venha conhecer <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ambiente">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Estilo que se vê</span>
+          <h2>Detalhes que fazem a diferença.</h2>
+          <p>Um pouco do universo Ferro & Navalha. Conheça nossa equipe e nosso espaço.</p>
+        </div>
+        <div class="gallery-grid">
+          <div class="gallery-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Barbeiro trabalhando no acabamento de um corte" loading="lazy"><span class="gallery-label">Precisão no acabamento</span></div>
+          <div class="gallery-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=85" alt="Corte masculino em barbearia" loading="lazy"><span class="gallery-label">Estilo autêntico</span></div>
+          <div class="gallery-card"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="Interior de uma barbearia" loading="lazy"><span class="gallery-label">Nosso ambiente</span></div>
+          <div class="gallery-card"><img src="assets/images/barbearia/barbearia1.jpg" alt="Barbearia Interno" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
+          <div class="gallery-card"><img src="assets/images/barbearia/barbearia3.jpg" alt="Barbearia Interno" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section experience">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">A experiência</span>
+          <h2>Não é só sobre aparência.</h2>
+          <p>É sobre sair daqui se sentindo bem, com o visual em dia e vontade de voltar.</p>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card"><span class="experience-number">01</span><h3>Atendimento próximo</h3><p>Entendemos o que você procura antes de começar. Seu estilo vem primeiro.</p></article>
+          <article class="experience-card"><span class="experience-number">02</span><h3>Ambiente com identidade</h3><p>Um espaço confortável, com personalidade e atenção aos detalhes.</p></article>
+          <article class="experience-card"><span class="experience-number">03</span><h3>Resultado bem-feito</h3><p>Técnica e capricho para entregar um visual que combina com você.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="localizacao">
+      <div class="container location-grid">
+        <div>
+          <span class="eyebrow">Encontre a gente</span>
+          <h2>Seu próximo corte começa com um agendamento.</h2>
+          <p>Escolha um horário, venha conhecer nosso espaço e tenha seu momento de cuidado.</p>
+          <div class="hours">
+            <div class="hours-row"><span>Segunda a sexta</span><span>9h às 20h</span></div>
+            <div class="hours-row"><span>Sábado</span><span>9h às 18h</span></div>
+            <div class="hours-row"><span>Domingo</span><span>Fechado</span></div>
+          </div>
+          <p style="font-size:.72rem;margin-top:12px">*Endereço e horários ilustrativos.</p>
+        </div>
+        <div class="map-placeholder">
+          <span class="map-pin">⌖</span>
+          <strong>Ferro & Navalha</strong>
+          <p>Rua Exemplo, 123 — Centro<br><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d543.6837227491787!2d-46.634039230841715!3d-23.55214889390908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1797479304106!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></p>
+          <a href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <span class="eyebrow">Está na hora de renovar</span>
+      <h2>Seu próximo visual está a um agendamento de distância.</h2>
+      <p>Chame no WhatsApp e reserve seu horário.</p>
+      <a class="btn" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar pelo WhatsApp <span class="arrow">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">FERRO <span>&</span> NAVALHA</div>
+      <p>Modelo de demonstração desenvolvido por Vértice Web.</p>
+      <p>© <span id="year"></span> Ferro & Navalha. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio." aria-label="Agendar pelo WhatsApp" title="Agendar pelo WhatsApp">W</a>
+
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+      menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', 'Abrir menu');
+      menuButton.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

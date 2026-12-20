@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espaço Lúmen | Beleza, cuidado e bem-estar</title>
+<meta name="description" content="No Espaço Lúmen, beleza e autocuidado se encontram. Conheça nossos serviços e agende seu horário.">
+<meta name="theme-color" content="#f8f0eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nude:#F7EFE9; --nude-deep:#EADBD2; --rose:#C98791; --rose-dark:#A96573;
+  --gold:#B8955B; --gold-light:#D7BD8B; --ink:#44363A; --muted:#806F70;
+  --white:#FFFCFA; --serif:"Playfair Display",Georgia,serif; --sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12}
+h2{font-size:clamp(2rem,4vw,3.1rem);color:var(--ink)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--rose-dark);font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+header{position:relative;background:var(--nude)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:var(--serif);font-size:1.55rem;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--rose-dark)}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .2s}
+.navlinks a:hover{color:var(--rose-dark)}
+.navlinks .nav-cta{padding:11px 20px;border:1px solid var(--gold);border-radius:99px;color:var(--ink);font-weight:700}
+.menu-toggle{display:none;background:none;border:1px solid var(--nude-deep);border-radius:8px;padding:9px 12px;color:var(--ink);font:inherit}
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:610px;align-items:stretch}
+.hero-copy{padding:85px max(30px,calc((100vw - 1120px)/2)) 90px max(22px,calc((100vw - 1120px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero h1{font-size:clamp(3rem,6vw,5.4rem);max-width:11ch;margin:22px 0}
+.hero h1 em{font-style:normal;color:var(--rose-dark)}
+.hero-copy p{max-width:470px;color:var(--muted);font-size:1.05rem;margin-bottom:30px}
+.actions{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;padding:14px 25px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.92rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #77505a20}
+.btn-primary{background:var(--rose-dark);color:white}
+.btn-outline{border:1px solid var(--gold);color:var(--ink)}
+.hero-visual{position:relative;min-height:500px;background:linear-gradient(145deg,#E7CFC8,#C98791);overflow:hidden;display:flex;align-items:flex-end;padding:35px}
+.hero-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 68% 28%,#fff9 0 8%,transparent 9%),linear-gradient(135deg,#f7e9df66,#87535d44)}
+.visual-note{position:relative;z-index:1;background:#fffcfae8;backdrop-filter:blur(8px);padding:18px 22px;max-width:270px;border-left:2px solid var(--gold)}
+.visual-note strong{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:500}
+.visual-note span{font-size:.82rem;color:var(--muted)}
+.visual-mark{position:absolute;right:10%;top:13%;width:min(55%,340px);aspect-ratio:4/5;border:1px solid #fff9;border-radius:48% 48% 5px 5px;display:grid;place-items:center;color:#fff9;font-family:var(--serif);font-size:clamp(4rem,10vw,8rem)}
+.visual-mark:after{content:"";position:absolute;inset:12px;border:1px solid #fff8;border-radius:48% 48% 2px 2px}
+.trust{background:var(--ink);color:#fff;padding:22px 0}
+.trust-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.trust span{font-size:.85rem;color:#F5E9E5;letter-spacing:.04em}
+.trust b{color:var(--gold-light);font-weight:600;margin-right:8px}
+section{padding:92px 0}
+.section-head{max-width:650px;margin-bottom:38px}
+.section-head p{margin-top:15px;color:var(--muted)}
+.services{background:var(--white)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--nude);border:1px solid #eadbd2;border-radius:18px;padding:28px 26px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #4b303010}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.card-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff8f4;color:var(--rose-dark);font-size:1.25rem}
+.card small{color:var(--gold);font-size:.7rem;font-weight:700;letter-spacing:.15em}
+.card h3{font-size:1.65rem;margin-bottom:14px}
+.card ul{list-style:none;padding:0}
+.card li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #dfcdc5;font-size:.91rem}
+.card li:last-child{border:0}
+.card li b{white-space:nowrap;color:var(--rose-dark);font-weight:700}
+.note{margin-top:20px;color:var(--muted);font-size:.82rem}
+.experience{background:var(--nude);overflow:hidden}
+.experience-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.experience-art{min-height:420px;background:linear-gradient(145deg,#D7B4AA,#B87582);border-radius:180px 180px 18px 18px;position:relative;display:grid;place-items:center;color:#fff}
+.experience-art:before{content:"";position:absolute;inset:18px;border:1px solid #ffffff88;border-radius:170px 170px 10px 10px}
+.experience-art span{font-family:var(--serif);font-size:clamp(4rem,9vw,7rem);opacity:.8}
+.experience-copy p{color:var(--muted);margin:18px 0}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.point{border-top:1px solid var(--gold-light);padding-top:12px;font-size:.9rem}
+.point b{display:block;color:var(--rose-dark);font-size:1rem;margin-bottom:3px}
+.team{background:var(--white)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.person{padding:25px;text-align:center;border:1px solid #eee2dc;border-radius:16px}
+.avatar{width:150px; height:150px; border-radius:50%; overflow:hidden; margin: 0 auto 16px;}
+.avatar img{width:100%; height:100%; object-fit:cover; object-position:center 25%; display: block;}
+.person h3{font-size:1.35rem}
+.person p{font-size:.88rem;color:var(--muted)}
+.testimonial{background:#E8D2CE;padding:72px 0;text-align:center}
+.testimonial blockquote{font-family:var(--serif);font-size:clamp(1.5rem,3.5vw,2.25rem);line-height:1.35;max-width:780px;margin:18px auto;color:#68464D}
+.testimonial .author{font-size:.85rem;color:var(--rose-dark);font-weight:700}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.info-grid h2{margin:14px 0 22px}
+.hours{list-style:none;padding:0;max-width:440px}
+.hours li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid #eadbd2;color:var(--muted)}
+.hours b{color:var(--ink);font-weight:600}
+.location{background:var(--nude);padding:25px;border-radius:16px;color:var(--muted)}
+.location strong{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--ink);margin-bottom:8px}
+.cta{background:var(--ink);color:#fff;text-align:center;padding:82px 20px}
+.cta h2{color:#fff;font-size:clamp(2.2rem,4vw,3.3rem)}
+.cta p{color:#e5d5d2;margin:15px 0 28px}
+.cta .eyebrow{color:var(--gold-light)}
+footer{background:#33282B;color:#cbb9b7;text-align:center;padding:24px 20px;font-size:.82rem}
+footer strong{color:var(--gold-light)}
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:5;background:#8f5360;color:white;padding:14px 20px;border-radius:99px;text-decoration:none;font-weight:700;box-shadow:0 8px 25px #2e1b2040}
+@media(max-width:800px){
+ .navlinks{display:none;position:absolute;top:75px;left:0;right:0;background:var(--nude);padding:20px 24px 25px;flex-direction:column;align-items:stretch;gap:16px;z-index:10;border-top:1px solid var(--nude-deep)}
+ .navlinks.open{display:flex}.menu-toggle{display:block}
+ .hero{grid-template-columns:1fr}.hero-copy{padding:65px 24px}.hero-visual{min-height:390px;order:-1}
+ .cards{grid-template-columns:1fr}.experience-grid{grid-template-columns:1fr;gap:35px}.experience-art{min-height:330px}
+ .team-grid{grid-template-columns:1fr}.info-grid{grid-template-columns:1fr;gap:35px}
+}
+@media(max-width:480px){.wrap{width:min(100% - 32px,1120px)}section{padding:68px 0}.hero h1{font-size:3.1rem}.hero-visual{min-height:320px}.points{grid-template-columns:1fr}.trust-inner{justify-content:center;text-align:center}.whatsapp{right:12px;bottom:12px;padding:12px 16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+
+/* Animação suave de entrada e saída conforme a rolagem */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+    will-change: opacity, transform;
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Imagens personalizáveis */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.experience-art{overflow:hidden}
+.lumen-logo{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none; object-fit:cover; display:block}
+.hero-photo[hidden],.lumen-logo[hidden]{display:none}
+
+.mapa-lumen{
+  width: 100%;
+  margin-top: 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e5d6cc;
+}
+.mapa-lumen iframe{
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: none;
+}
+
+
+/* Adaptação para celulares */
+@media (max-width: 768px) {
+  .mapa-lumen iframe{
+    height: 250px;
+  }
+}
+
+</style>
+</head>
+<body>
+<!-- MODELO DE DEMONSTRAÇÃO: substitua telefone, preços, equipe, endereço, horários e depoimento por dados reais antes de publicar. -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">Espaço <span>Lúmen</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav class="navlinks" id="navlinks" aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a><a href="#espaco">O espaço</a><a href="#equipe">Equipe</a><a href="#contato">Contato</a>
+      <a class="nav-cta" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar horário</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Beleza • cuidado • bem-estar</span>
+      <h1>Seu momento de <em>florescer.</em></h1>
+      <p>Um espaço pensado para valorizar sua beleza e transformar o autocuidado em um momento leve, especial e só seu.</p>
+      <div class="actions"><a class="btn btn-primary" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar pelo WhatsApp ↗</a><a class="btn btn-outline" href="#servicos">Conhecer serviços</a></div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-photo" src="assets/images/lumen/salao.jpg" alt="Interior do Espaço Lúmen" onerror="this.hidden=true">
+      <div class="visual-note"><strong>Um cuidado que ilumina.</strong><span>Descubra a experiência Espaço Lúmen.</span></div>
+    </div>
+  </div>
+</header>
+<div class="trust">
+  <div class="wrap trust-inner">
+    <span><b>✦</b> Atendimento acolhedor</span>
+    <span><b>✦</b> Cuidado em cada detalhe</span>
+    <span><b>✦</b> Beleza do seu jeito</span>
+  </div>
+</div>
+
+<main>
+
+<section class="services" id="servicos">
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="eyebrow">O que oferecemos</span>
+      <h2>Cuidados para realçar o que você tem de único.</h2>
+      <p>Escolha seu momento de cuidado. Nossa equipe está pronta para receber você.</p>
+    </div>
+
+    <div class="cards">
+
+      <!-- 01 - CABELOS -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">✧</span>
+          <small>01 / CABELOS</small>
+        </div>
+
+        <h3>Cabelos</h3>
+
+        <ul>
+          <li><span>Corte feminino</span><b>R$ 80</b></li>
+          <li><span>Escova modeladora</span><b>R$ 60</b></li>
+          <li><span>Coloração</span><b>A partir de R$ 150</b></li>
+          <li><span>Hidratação profunda</span><b>R$ 100</b></li>
+          <li><span>Mechas e luzes</span><b>A partir de R$ 280</b></li>
+          <li><span>Reconstrução capilar</span><b>R$ 140</b></li>
+        </ul>
+      </article>
+
+      <!-- 02 - UNHAS -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">♡</span>
+          <small>02 / UNHAS</small>
+        </div>
+
+        <h3>Unhas</h3>
+
+        <ul>
+          <li><span>Manicure</span><b>R$ 35</b></li>
+          <li><span>Pedicure</span><b>R$ 40</b></li>
+          <li><span>Mãos e pés</span><b>R$ 70</b></li>
+          <li><span>Esmaltação em gel</span><b>R$ 90</b></li>
+          <li><span>Alongamento em gel</span><b>R$ 160</b></li>
+          <li><span>Blindagem de unhas</span><b>R$ 90</b></li>
+        </ul>
+      </article>
+
+      <!-- 03 - ESTÉTICA -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">✺</span>
+          <small>03 / ESTÉTICA</small>
+        </div>
+
+        <h3>Estética facial</h3>
+
+        <ul>
+          <li><span>Limpeza de pele</span><b>R$ 120</b></li>
+          <li><span>Hidratação facial</span><b>R$ 90</b></li>
+          <li><span>Revitalização facial</span><b>R$ 120</b></li>
+          <li><span>Massagem facial</span><b>R$ 80</b></li>
+          <li><span>Peeling superficial</span><b>R$ 150</b></li>
+          <li><span>Depilação facial</span><b>A partir de R$ 25</b></li>
+        </ul>
+      </article>
+
+      <!-- 04 - SOBRANCELHAS E CÍLIOS -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">❋</span>
+          <small>04 / OLHAR</small>
+        </div>
+
+        <h3>Sobrancelhas e cílios</h3>
+
+        <ul>
+          <li><span>Design de sobrancelhas</span><b>R$ 40</b></li>
+          <li><span>Design com henna</span><b>R$ 60</b></li>
+          <li><span>Brow lamination</span><b>R$ 120</b></li>
+          <li><span>Extensão de cílios</span><b>R$ 160</b></li>
+          <li><span>Lash lifting</span><b>R$ 130</b></li>
+          <li><span>Manutenção de cílios</span><b>R$ 90</b></li>
+        </ul>
+      </article>
+
+      <!-- 05 - MAQUIAGEM -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">✦</span>
+          <small>05 / PRODUÇÃO</small>
+        </div>
+
+        <h3>Maquiagem e produção</h3>
+
+        <ul>
+          <li><span>Maquiagem social</span><b>R$ 120</b></li>
+          <li><span>Maquiagem para eventos</span><b>R$ 180</b></li>
+          <li><span>Penteado clássico</span><b>R$ 100</b></li>
+          <li><span>Penteado elaborado</span><b>R$ 150</b></li>
+          <li><span>Maquiagem e penteado</span><b>R$ 250</b></li>
+          <li><span>Produção para noivas</span><b>Sob consulta</b></li>
+        </ul>
+      </article>
+
+      <!-- 06 - BEM-ESTAR -->
+      <article class="card">
+        <div class="card-top">
+          <span class="card-icon">❀</span>
+          <small>06 / BEM-ESTAR</small>
+        </div>
+
+        <h3>Spa e bem-estar</h3>
+
+        <ul>
+          <li><span>Massagem relaxante</span><b>R$ 120</b></li>
+          <li><span>Drenagem linfática</span><b>R$ 150</b></li>
+          <li><span>Spa dos pés</span><b>R$ 85</b></li>
+          <li><span>Spa facial</span><b>R$ 140</b></li>
+          <li><span>Massagem capilar</span><b>R$ 60</b></li>
+          <li><span>Esfoliação corporal</span><b>R$ 110</b></li>
+        </ul>
+      </article>
+
+    </div>
+
+    <p class="note">
+      * Valores ilustrativos para demonstração. Consulte disponibilidade e preços atualizados pelo WhatsApp.
+    </p>
+
+  </div>
+</section>
+<section class="experience" id="espaco"><div class="wrap experience-grid">
+  <div class="experience-art"><img class="lumen-logo" src="assets/images/lumen/logo-lumen.jpg" alt="Logo do Espaço Lúmen" onerror="this.hidden=true"></div>
+  <div class="experience-copy"><span class="eyebrow">Mais que beleza</span><h2>Um espaço para cuidar de você por inteiro.</h2>
+    <p>Acreditamos que se sentir bem começa nos pequenos momentos. Por isso, cada detalhe do Espaço Lúmen foi pensado para que você desacelere, se sinta acolhida e saia ainda mais confiante.</p>
+    <p>Da recepção ao resultado final, queremos que sua experiência seja leve, cuidadosa e especial.</p>
+    <div class="points"><div class="point"><b>Seu tempo</b>Um momento reservado para você.</div><div class="point"><b>Seu estilo</b>Beleza que respeita sua personalidade.</div><div class="point"><b>Nosso cuidado</b>Atenção aos detalhes em cada serviço.</div><div class="point"><b>Bem-estar</b>Uma experiência para renovar as energias.</div></div>
+  </div>
+</div></section>
+<section class="team" id="equipe"><div class="wrap">
+  <div class="section-head"><span class="eyebrow">Quem cuida de você</span><h2>Talento, carinho e atenção em cada detalhe.</h2><p>Conheça alguns dos profissionais que fazem parte da experiência Lúmen.</p></div>
+  <div class="team-grid">
+    <article class="person"><div class="avatar"><img src="assets/images/lumen/manicure.png" alt="Camila"></div><div><h3>Camila</h3><p>Manicure</p></div></article>
+    <article class="person"><div class="avatar" ><img src="assets/images/lumen/esteticista.png" alt="Renata"></div><div><h3>Renata</h3><p>Esteticista</p></div></article>
+    <article class="person"><div class="avatar" ><img src="assets/images/lumen/cabeleireira.png" alt="Juliana"></div><div><h3>Juliana</h3><p>Cabelereira</p></div></article>
+    <article class="person"><div class="avatar"><img src="assets/images/lumen/manicure-1.png" alt="Maria"></div><div><h3>Maria</h3><p>Manicure</p></div></article>
+    <article class="person"> <div class="avatar"><img src="assets/images/lumen/esteticista-1.png" alt="Luiza"></div><div><h3>Luiza</h3><p>Esteticista</p></div></article>
+    <article class="person"> <div class="avatar"><img src="assets/images/lumen/cabeleireira-1.png" alt="Luana"></div><div><h3>Luana</h3><p>Cabelereira</p></div></article>
+    <p>Imagens criadas utilizando IA, são ilustrativas para uma base para seu site.</p>
+  </div>
+</div></section>
+<div class="testimonial"><div class="wrap"><span class="eyebrow">Experiências que inspiram</span><blockquote>“Saí do salão com o cabelo exatamente como eu queria. Atendimento muito atencioso.”</blockquote><p class="author">Mariana, cliente</p></div></div>
+<section id="contato"><div class="wrap info-grid">
+  <div><span class="eyebrow">Planeje sua visita</span><h2>Esperamos por você.</h2><ul class="hours">
+    <li><span>Terça a sexta</span><b>9h às 19h</b></li><li><span>Sábado</span><b>8h às 17h</b></li><li><span>Domingo e segunda</span><b>Fechado</b></li>
+  </ul><p class="note">Horários ilustrativos. Confirme a agenda antes de sua visita.</p></div>
+  <div><span class="eyebrow">Como chegar</span><h2>Estamos por aqui.</h2><div class="location"><strong>Espaço Lúmen</strong>Rua Exemplo, 123 — Centro (googlemaps adcionado apenas em uma localização exemplo)<br><span><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d914.425786803756!2d-46.59371523738087!3d-23.54317701874197!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce592d51611a33%3A0x9c6ac3f288fd4e55!2sR.%20Artur%20Mota%2C%20185%20-%20Belenzinho%2C%20S%C3%A3o%20Paulo%20-%20SP%2C%2003062-020!5e0!3m2!1spt-BR!2sbr!4v1797476054073!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></span></div></div>
+</div></section>
+</main>
+<section class="cta"><span class="eyebrow">Seu momento começa aqui</span><h2>Que tal reservar um tempo para você?</h2><p>Entre em contato e agende seu próximo cuidado.</p><a class="btn btn-primary" href="https://wa.me/5511913611024?text=Ol%C3%A1%21%20Quero%20agendar%20um%20hor%C3%A1rio.">Agendar meu horário ↗</a></section>
+<footer>Modelo de demonstração desenvolvido com cuidado por <strong>Vértice Web</strong>.</footer>
+<a class="whatsapp" href="https://wa.me/5511913611024" aria-label="Falar com o Espaço Lúmen pelo WhatsApp">WhatsApp ↗</a>
+<script>
+const menuButton=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.navlinks');
+menuButton.addEventListener('click',()=>{
+  const opened=nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(opened));
+});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+}));
+</script>
+
+<script>
+/* Anima os elementos ao entrar e sair da área visível durante a rolagem */
+if ('IntersectionObserver' in window &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const revealTargets = document.querySelectorAll(
+    'main section, .trust, .testimonial, .cta, footer'
+  );
+
+  revealTargets.forEach(element => element.classList.add('scroll-reveal'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -35px 0px'
+  });
+
+  revealTargets.forEach(element => revealObserver.observe(element));
+}
+</script>
+
+</body>
+</html>
