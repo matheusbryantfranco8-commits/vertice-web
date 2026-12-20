@@ -1,7 +1,7 @@
 
 # Vértice Web
 
-Desenvolvimento de sites modernos, responsivos e profissionais para empresas e prestadores de serviços.
+Desenvolvimento de sites modernos, responsivos e profissionais para empresas e para pizzarias/hamburguerias.
 
 ## Sobre o projeto
 
@@ -17,7 +17,7 @@ A Vértice Web nasceu com o objetivo de fortalecer a presença digital de pequen
 
 - Ferro & Navalha — Barbearia
 - Espaço Lúmen — Salão de beleza
-- Marcos Reparos — Prestação de serviços
+- X-fire Pizzaria — Pizzaria
 
 ## Funcionalidades
 
