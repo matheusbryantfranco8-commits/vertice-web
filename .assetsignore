@@ -1,0 +1,9 @@
+# A raiz do projeto também contém arquivos que não devem ser publicados.
+/*
+!/*.html
+!/assets/
+!/favicon.*
+!/robots.txt
+!/sitemap*.xml
+!/site.webmanifest
+!/.well-known/
