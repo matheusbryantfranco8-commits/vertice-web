@@ -175,7 +175,7 @@
       .hero-actions .btn{width:100%}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-    /* Fotos de cortes — substitua os arquivos corte1.jpg, corte2.jpg e corte3.jpg */
+    /* Fotos de cortes — substitua os arquivos corte1, corte2 e corte3 nas duas larguras WebP */
     .cut-gallery{margin-top:38px}
     .cut-gallery h3{font:600 1.5rem var(--serif);margin:0 0 16px}
     .cut-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -215,6 +215,8 @@
     }
 
 
+      .location-grid > * { min-width: 0; }
+    .location-grid iframe { width: 100%; max-width: 100%; display: block; }
   </style>
 </head>
 <body>
@@ -222,7 +224,7 @@
   <header class="header">
     <div class="container nav">
       <a class="brand" href="#" aria-label="Ferro e Navalha - início">
-        <img class="brand-logo" src="assets/images/barbearia/logo-inicio.png" alt="Logo Ferro & Navalha">
+        <img class="brand-logo" src="assets/images/barbearia/logo-inicio.webp" width="240" height="160" alt="Logo Ferro & Navalha">
         <span><span class="brand-name">FERRO & NAVALHA</span><span class="brand-sub">Barbearia • Desde sempre</span></span>
       </a>
       <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
@@ -279,9 +281,9 @@
             <h3>Conheça nossos cortes</h3>
             <div class="cut-gallery-grid">
               <!-- Coloque as três fotos na mesma pasta deste HTML. -->
-              <figure class="cut-photo"><span>Corte Degrade</span><img src="assets/images/barbearia/corte1.jpg" alt="Exemplo de corte masculino 1" loading="lazy" onerror="this.style.display='none'"></figure>
-              <figure class="cut-photo"><span>Corte + Barba Feita</span><img src="assets/images/barbearia/corte2.jpg" alt="Exemplo de corte masculino 2" loading="lazy" onerror="this.style.display='none'"></figure>
-              <figure class="cut-photo"><span>Corte social</span><img src="assets/images/barbearia/corte3.jpg" alt="Exemplo de corte masculino 3" loading="lazy" onerror="this.style.display='none'"></figure>
+              <figure class="cut-photo"><span>Corte Degrade</span><img src="assets/images/barbearia/corte1.webp" width="800" height="1200" srcset="assets/images/barbearia/corte1-480.webp 480w, assets/images/barbearia/corte1.webp 800w" sizes="(max-width: 800px) 30vw, 180px" alt="Corte degradê masculino" loading="lazy" onerror="this.style.display='none'"></figure>
+              <figure class="cut-photo"><span>Corte + Barba Feita</span><img src="assets/images/barbearia/corte2.webp" width="800" height="1200" srcset="assets/images/barbearia/corte2-480.webp 480w, assets/images/barbearia/corte2.webp 800w" sizes="(max-width: 800px) 30vw, 180px" alt="Corte com barba aparada" loading="lazy" onerror="this.style.display='none'"></figure>
+              <figure class="cut-photo"><span>Corte social</span><img src="assets/images/barbearia/corte3.webp" width="800" height="1200" srcset="assets/images/barbearia/corte3-480.webp 480w, assets/images/barbearia/corte3.webp 800w" sizes="(max-width: 800px) 30vw, 180px" alt="Corte social masculino" loading="lazy" onerror="this.style.display='none'"></figure>
             </div>
           </div>
         </div>
@@ -296,7 +298,7 @@
           <p style="max-width:720px">A Ferro &amp; Navalha é uma barbearia que valoriza a tradição, a precisão e a identidade de cada cliente. Acreditamos que cuidar do visual vai além de um bom corte: é uma forma de expressar personalidade e confiança.</p>
           <p style="max-width:720px;margin-top:18px">Unimos técnicas clássicas e contemporâneas em um ambiente acolhedor e sofisticado. Nosso propósito é oferecer um atendimento próximo, respeitar seu estilo e transformar cada visita em uma experiência de cuidado, conforto e qualidade.</p>
         </div>
-        <img class="about-logo" src="assets/images/barbearia/emblema.png" alt="Logo Ferro & Navalha">
+        <img loading="lazy" class="about-logo" src="assets/images/barbearia/emblema.webp" width="800" height="272" alt="Logo Ferro & Navalha">
       </div>
     </section>
 
@@ -323,8 +325,8 @@
           <div class="gallery-card"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1000&q=85" alt="Barbeiro trabalhando no acabamento de um corte" loading="lazy"><span class="gallery-label">Precisão no acabamento</span></div>
           <div class="gallery-card"><img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=800&q=85" alt="Corte masculino em barbearia" loading="lazy"><span class="gallery-label">Estilo autêntico</span></div>
           <div class="gallery-card"><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=85" alt="Interior de uma barbearia" loading="lazy"><span class="gallery-label">Nosso ambiente</span></div>
-          <div class="gallery-card"><img src="assets/images/barbearia/barbearia1.jpg" alt="Barbearia Interno" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
-          <div class="gallery-card"><img src="assets/images/barbearia/barbearia3.jpg" alt="Barbearia Interno" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
+          <div class="gallery-card"><img src="assets/images/barbearia/barbearia1.webp" width="1280" height="720" srcset="assets/images/barbearia/barbearia1-640.webp 640w, assets/images/barbearia/barbearia1.webp 1280w" sizes="(max-width: 680px) 46vw, 360px" alt="Interior da Ferro &amp; Navalha" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
+          <div class="gallery-card"><img src="assets/images/barbearia/barbearia3.webp" width="1280" height="720" srcset="assets/images/barbearia/barbearia3-640.webp 640w, assets/images/barbearia/barbearia3.webp 1280w" sizes="(max-width: 680px) 46vw, 360px" alt="Interior da Ferro &amp; Navalha" loading="lazy"><span class="gallery-label">Nosso espaço interno</span></div>
         </div>
       </div>
     </section>
@@ -360,7 +362,7 @@
         <div class="map-placeholder">
           <span class="map-pin">⌖</span>
           <strong>Ferro & Navalha</strong>
-          <p>Rua Exemplo, 123 — Centro<br><iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d543.6837227491787!2d-46.634039230841715!3d-23.55214889390908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1797479304106!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></p>
+          <p>Rua Exemplo, 123 — Centro<br><iframe title="Mapa de localização ilustrativo" src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d543.6837227491787!2d-46.634039230841715!3d-23.55214889390908!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1797479304106!5m2!1spt-BR!2sbr" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></p>
           <a href="https://www.google.com/maps" target="_blank" rel="noopener">Abrir no Google Maps ↗</a>
         </div>
       </div>
