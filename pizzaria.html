@@ -160,16 +160,16 @@
       {id:4,name:"X-Fire Especial",category:"Especiais",desc:"Calabresa artesanal, cebola roxa, bacon e toque picante.",price:52.90,img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=82",tag:"Da casa"},
       {id:5,name:"Portuguesa",category:"Tradicionais",desc:"Presunto, ovos, cebola, ervilha, azeitona e muçarela.",price:64.90,img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=82"},
       {id:6,name:"Frango Cremoso",category:"Especiais",desc:"Frango temperado, requeijão cremoso e orégano.",price:57.90,img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=82"},
-      {id:7,name:"Calabresa Especial",category:"Tradicionais",desc:"Calabresa artesanal, cebola caramelizada e toque de pimenta.",price:54.90,img:"assets/images/pizzaria/calabresa-especial.png"},
-      {id:8,name:"Frango com Catupiry",category:"Tradicionais",desc:"Frango desfiado, catupiry e orégano.",price:58.90,img:"assets/images/pizzaria/frango-com-catupiry.png"},
+      {id:7,name:"Calabresa Especial",category:"Tradicionais",desc:"Calabresa artesanal, cebola caramelizada e toque de pimenta.",price:54.90,img:"assets/images/pizzaria/calabresa-especial.webp",thumb:"assets/images/pizzaria/calabresa-especial-400.webp",width:720,height:965},
+      {id:8,name:"Frango com Catupiry",category:"Tradicionais",desc:"Frango desfiado, catupiry e orégano.",price:58.90,img:"assets/images/pizzaria/frango-com-catupiry.webp",thumb:"assets/images/pizzaria/frango-com-catupiry-400.webp",width:720,height:965},
       {id:9,name:"Portuguesa Especial",category:"Especiais",desc:"Presunto, ovos, cebola caramelizada, ervilha e toque especial da casa.",price:66.90,img:"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=700&q=82"},
-      {id:10,name:"Chocolate com Banana",category:"Doces",desc:"Chocolate cremoso, bananas caramelizadas e finalização especial.",price:44.90,img:"assets/images/pizzaria/chocolate-com-banana.png",tag:"Doce"},
-      {id:11,name:"Romeu e Julieta",category:"Doces",desc:"Muçarela, goiabada cremosa e finalização especial.",price:39.90,img:"assets/images/pizzaria/romeu-e-julieta.png",tag:"Doce"},
-      {id:12,name:"Chocolate & Morango",category:"Doces",desc:"Chocolate cremoso, morangos frescos e finalização especial.",price:42.90,img:"assets/images/pizzaria/chocolate-com-morango.png",tag:"Doce"},
-      {id:13,name:"Refrigerante 2L",category:"Bebidas",desc:"Temos Disponiveis: Coca-cola, Coca-cola zero, Pepsi Black, Pepsi, Fanta uva, Fanta laranja, Sprite e Tubaiana",price:12.00,img:"assets/images/pizzaria/refrigerante-2l.png"},
-      {id:14,name:"Suco Natural de Laranja",category:"Bebidas",desc:"Suco de laranja natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-laranja.png"},
-      {id:15,name:"Suco Natural de Limão",category:"Bebidas",desc:"Suco de limão natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-limao.png"},
-      {id:16,name:"Suco Natural de Uva",category:"Bebidas",desc:"Suco de uva natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-uva.png"},
+      {id:10,name:"Chocolate com Banana",category:"Doces",desc:"Chocolate cremoso, bananas caramelizadas e finalização especial.",price:44.90,img:"assets/images/pizzaria/chocolate-com-banana.webp",thumb:"assets/images/pizzaria/chocolate-com-banana-400.webp",width:720,height:480,tag:"Doce"},
+      {id:11,name:"Romeu e Julieta",category:"Doces",desc:"Muçarela, goiabada cremosa e finalização especial.",price:39.90,img:"assets/images/pizzaria/romeu-e-julieta.webp",thumb:"assets/images/pizzaria/romeu-e-julieta-400.webp",width:720,height:480,tag:"Doce"},
+      {id:12,name:"Chocolate & Morango",category:"Doces",desc:"Chocolate cremoso, morangos frescos e finalização especial.",price:42.90,img:"assets/images/pizzaria/chocolate-com-morango.webp",thumb:"assets/images/pizzaria/chocolate-com-morango-400.webp",width:720,height:480,tag:"Doce"},
+      {id:13,name:"Refrigerante 2L",category:"Bebidas",desc:"Temos Disponiveis: Coca-cola, Coca-cola zero, Pepsi Black, Pepsi, Fanta uva, Fanta laranja, Sprite e Tubaiana",price:12.00,img:"assets/images/pizzaria/refrigerante-2l.webp",thumb:"assets/images/pizzaria/refrigerante-2l-400.webp",width:720,height:480},
+      {id:14,name:"Suco Natural de Laranja",category:"Bebidas",desc:"Suco de laranja natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-laranja.webp",thumb:"assets/images/pizzaria/suco-de-laranja-400.webp",width:720,height:788},
+      {id:15,name:"Suco Natural de Limão",category:"Bebidas",desc:"Suco de limão natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-limao.webp",thumb:"assets/images/pizzaria/suco-de-limao-400.webp",width:720,height:480},
+      {id:16,name:"Suco Natural de Uva",category:"Bebidas",desc:"Suco de uva natural 500ML",price:10.00,img:"assets/images/pizzaria/suco-de-uva.webp",thumb:"assets/images/pizzaria/suco-de-uva-400.webp",width:720,height:1080},
     ];
 
 
@@ -179,7 +179,7 @@
     let activeFilter = "Todas";
     function renderProducts(){
       const shown = activeFilter === "Todas" ? products : products.filter(p=>p.category===activeFilter);
-      grid.innerHTML = shown.map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="rating">★ 4,9</span></div><p class="product-desc">${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}<small>${p.category==="Bebidas"?"unidade":"pizza inteira"}</small></span><button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name}">+</button></div></div></article>`).join("");
+      grid.innerHTML = shown.map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" ${p.thumb ? `srcset="${p.thumb} 400w, ${p.img} 720w" sizes="(max-width: 900px) 46vw, 280px"` : ""} width="${p.width || 700}" height="${p.height || 420}" alt="${p.name}" loading="lazy">${p.tag?`<span class="tag">${p.tag}</span>`:""}</div><div class="product-info"><div class="product-top"><h3>${p.name}</h3><span class="rating">★ 4,9</span></div><p class="product-desc">${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}<small>${p.category==="Bebidas"?"unidade":"pizza inteira"}</small></span><button class="add-btn" data-add="${p.id}" aria-label="Adicionar ${p.name}">+</button></div></div></article>`).join("");
     }
     function setFilter(filter){
       activeFilter=filter;renderProducts();
@@ -196,7 +196,7 @@
       const count=cart.reduce((s,x)=>s+x.qty,0),sum=cart.reduce((s,x)=>s+x.price*x.qty,0);
       document.getElementById("cartCount").textContent=count;document.getElementById("cartTitleCount").textContent=`(${count})`;document.getElementById("subtotal").textContent=money(sum);document.getElementById("total").textContent=money(sum);
       const host=document.getElementById("cartItems");
-      host.innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><img src="${x.img}" alt=""><div><h4>${x.name}</h4><div class="item-price">${money(x.price*x.qty)}</div><div class="qty"><button data-qty="${x.id}" data-delta="-1" aria-label="Diminuir">−</button><b>${x.qty}</b><button data-qty="${x.id}" data-delta="1" aria-label="Aumentar">+</button></div></div><button class="remove" data-remove="${x.id}" aria-label="Remover">×</button></div>`).join(""):`<div class="empty">Seu carrinho ainda está vazio.<br>Que tal escolher uma pizza?</div>`;
+      host.innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><img width="66" height="66" src="${x.thumb || x.img}" alt=""><div><h4>${x.name}</h4><div class="item-price">${money(x.price*x.qty)}</div><div class="qty"><button data-qty="${x.id}" data-delta="-1" aria-label="Diminuir">−</button><b>${x.qty}</b><button data-qty="${x.id}" data-delta="1" aria-label="Aumentar">+</button></div></div><button class="remove" data-remove="${x.id}" aria-label="Remover">×</button></div>`).join(""):`<div class="empty">Seu carrinho ainda está vazio.<br>Que tal escolher uma pizza?</div>`;
     }
     document.addEventListener("click",e=>{
       const q=e.target.closest("[data-qty]");if(q){const item=cart.find(x=>x.id===Number(q.dataset.qty));item.qty+=Number(q.dataset.delta);if(item.qty<=0)cart.splice(cart.indexOf(item),1);renderCart();}
